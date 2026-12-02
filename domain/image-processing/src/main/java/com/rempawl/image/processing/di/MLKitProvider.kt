@@ -8,7 +8,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 
-internal object MLKitProvider {
+object MLKitProvider {
     private val localModel by lazy {
         LocalModel.Builder()
             .setAssetFilePath("object_labeler.tflite")
