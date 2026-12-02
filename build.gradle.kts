@@ -8,4 +8,5 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.android.junit5) apply false
     alias(libs.plugins.compose.compiler) apply false
+    id("androidx.benchmark") version "1.5.0" apply false
 }
