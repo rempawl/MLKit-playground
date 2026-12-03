@@ -53,9 +53,7 @@ abstract class BaseMVIViewModel<STATE, ACTION : Action, EFFECT : Effect>(
     val effects: SharedFlow<EFFECT> = _effects.asSharedFlow()
 
     fun submitAction(action: ACTION) {
-        viewModelScope.launch {
-            handleActions(action)
-        }
+        handleActions(action)
     }
 
     /**
@@ -72,20 +70,24 @@ abstract class BaseMVIViewModel<STATE, ACTION : Action, EFFECT : Effect>(
         _state.update { currentValue -> currentValue.reducer() }
     }
 
-    protected suspend fun setEffect(reducer: STATE.() -> EFFECT) {
-        _effects.emit(currentState.reducer())
+    protected fun setEffect(reducer: STATE.() -> EFFECT) {
+        viewModelScope.launch {
+            _effects.emit(currentState.reducer())
+        }
     }
 
     protected fun <T> Flow<T>.watchProgress(): Flow<T> = watchProgress(progressSemaphore)
 
-    protected suspend fun <T> withProgress(
-        block: suspend () -> T,
-    ): T {
-        progressSemaphore.addProgress()
-        try {
-            return block()
-        } finally {
-            progressSemaphore.removeProgress()
+    protected fun launchWithProgress(
+        block: suspend () -> Unit,
+    ) {
+        viewModelScope.launch {
+            progressSemaphore.addProgress()
+            try {
+                block()
+            } finally {
+                progressSemaphore.removeProgress()
+            }
         }
     }
 
@@ -97,7 +99,7 @@ abstract class BaseMVIViewModel<STATE, ACTION : Action, EFFECT : Effect>(
      *
      * @param action The action to be handled.
      */
-    protected abstract suspend fun handleActions(action: ACTION)
+    protected abstract fun handleActions(action: ACTION)
 
     /**
      * Handles progress updates reported by the [ProgressSemaphore].
@@ -106,7 +108,7 @@ abstract class BaseMVIViewModel<STATE, ACTION : Action, EFFECT : Effect>(
      *
      * @param hasProgress The current progress state.
      */
-    protected abstract suspend fun onProgressChange(hasProgress: Boolean)
+    protected abstract fun onProgressChange(hasProgress: Boolean)
 
     /**
      * Handles errors reported by the error manager.

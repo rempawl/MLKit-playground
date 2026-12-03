@@ -1,8 +1,7 @@
 package com.rempawl.image.processing.viewmodel
 
+import androidx.lifecycle.viewModelScope
 import arrow.core.Either
-import com.rempawl.core.ui.bottomsheet.GalleryPickerOption
-import com.rempawl.core.ui.bottomsheet.ImageSourcePickerOption
 import com.rempawl.core.kotlin.error.ErrorManager
 import com.rempawl.core.kotlin.error.UIError
 import com.rempawl.core.kotlin.error.toUIError
@@ -10,6 +9,8 @@ import com.rempawl.core.kotlin.error.toUiError
 import com.rempawl.core.kotlin.extensions.onError
 import com.rempawl.core.kotlin.extensions.onSuccess
 import com.rempawl.core.kotlin.progress.ProgressSemaphore
+import com.rempawl.core.ui.bottomsheet.GalleryPickerOption
+import com.rempawl.core.ui.bottomsheet.ImageSourcePickerOption
 import com.rempawl.core.viewmodel.mvi.BaseMVIViewModel
 import com.rempawl.core.viewmodel.saveable.Saveable
 import com.rempawl.image.processing.error.ImageNotSavedError
@@ -17,6 +18,7 @@ import com.rempawl.image.processing.error.ImageProcessingErrorMessageProvider
 import com.rempawl.image.processing.usecase.GetCameraPhotoUriUseCase
 import com.rempawl.image.processing.usecase.ProcessImageUseCase
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 /**
  * ViewModel for image processing.
@@ -37,7 +39,7 @@ class ImageProcessingViewModel(
     progressSemaphore = progressSemaphore,
     initialState = ImageProcessingState()
 ) {
-    override suspend fun onProgressChange(hasProgress: Boolean) {
+    override fun onProgressChange(hasProgress: Boolean) {
         setState { copy(isProgressVisible = hasProgress) }
     }
 
@@ -50,7 +52,7 @@ class ImageProcessingViewModel(
         state: ImageProcessingState
     ): ImageProcessingState = state.copy(error = appError.getOrNull())
 
-    override suspend fun handleActions(action: ImageProcessingAction) {
+    override fun handleActions(action: ImageProcessingAction) {
         when (action) {
             is ImageProcessingAction.GalleryImagePicked -> processImage(imageUri = action.imageUri)
 
@@ -75,13 +77,15 @@ class ImageProcessingViewModel(
             }
 
             ImageProcessingAction.LifecycleStopped -> {
-                saveable.saveState(
-                    Saveable.SaveStateParam(
-                        state = state.value,
-                        keyProvider = KEY_SAVED_STATE_PROVIDER,
-                        keyState = KEY_STATE
+                viewModelScope.launch {
+                    saveable.saveState(
+                        Saveable.SaveStateParam(
+                            state = state.value,
+                            keyProvider = KEY_SAVED_STATE_PROVIDER,
+                            keyState = KEY_STATE
+                        )
                     )
-                )
+                }
             }
         }
     }
@@ -99,37 +103,41 @@ class ImageProcessingViewModel(
         }
     }
 
-    private suspend fun tryOpenCamera() {
-        getCameraPhotoUriUseCase.call(Unit)
-            .onSuccess { uri ->
-                setState { copy(cameraUri = uri) }
-                setEffect { ImageProcessingEffect.TakePicture(uri) }
-            }.onError {
-                addError(it.toUIError(errorMessageProvider)) // todo error subclass
+    private fun tryOpenCamera() {
+        viewModelScope.launch {
+            getCameraPhotoUriUseCase.call(Unit)
+                .onSuccess { uri ->
+                    setState { copy(cameraUri = uri) }
+                    setEffect { ImageProcessingEffect.TakePicture(uri) }
+                }.onError {
+                    addError(it.toUIError(errorMessageProvider)) // todo error subclass
+                }
+        }
+    }
+
+    private fun handlePictureTakenResult(action: ImageProcessingAction.PictureTaken) {
+        viewModelScope.launch {
+            val cameraUri = currentState.cameraUri.ifEmpty {
+                retrieveSavedState()?.cameraUri.orEmpty()
             }
-    }
-
-    private suspend fun handlePictureTakenResult(action: ImageProcessingAction.PictureTaken) {
-        val cameraUri = currentState.cameraUri.ifEmpty {
-            retrieveSavedState()?.cameraUri.orEmpty()
-        }
-        if (action.isImageSaved && cameraUri.isNotEmpty()) {
-            processImage(imageUri = cameraUri)
-        } else {
-            addError(
-                ImageNotSavedError.toUiError(errorMessageProvider)
-            )
+            if (action.isImageSaved && cameraUri.isNotEmpty()) {
+                processImage(imageUri = cameraUri)
+            } else {
+                addError(
+                    ImageNotSavedError.toUiError(errorMessageProvider)
+                )
+            }
         }
     }
 
-    private suspend fun openGallery() {
+    private fun openGallery() {
         setEffect {
             ImageProcessingEffect.OpenGallery(GalleryPickerOption.IMAGE_ONLY)
         }
     }
 
-    private suspend fun processImage(imageUri: String) {
-        withProgress {
+    private fun processImage(imageUri: String) {
+        launchWithProgress {
             processInputImage(imageUri)
         }
     }
