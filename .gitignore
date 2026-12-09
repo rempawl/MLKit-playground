@@ -11,6 +11,14 @@ local.properties
 /.kotlin/
 *.class
 META-INF/*
+
+# Fastlane & Bundler
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+vendor/bundle/
+.bundle/
 /ktlint-rules/build/reports/tests/test/css/base-style.css
 /ktlint-rules/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab
 /ktlint-rules/build/kotlin/compileTestKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream

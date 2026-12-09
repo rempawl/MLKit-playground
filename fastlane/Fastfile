@@ -1,0 +1,25 @@
+default_platform(:android)
+
+platform :android do
+  desc "Runs code style and lint checks"
+  lane :lint do
+    gradle(task: "ktlintCheck")
+  end
+
+  desc "Runs unit tests"
+  lane :unit_tests do
+    gradle(task: "testDebugUnitTest")
+  end
+
+  desc "Builds debug APK"
+  lane :build_debug do
+    gradle(task: "assemble", build_type: "Debug")
+  end
+
+  desc "Runs CI pipeline"
+  lane :ci do
+    lint
+    unit_tests
+    build_debug
+  end
+end
