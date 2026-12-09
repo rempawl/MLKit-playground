@@ -30,7 +30,9 @@ android {
         minSdk = libs.versions.minSDK.get().toInteger()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
+        if (file("consumer-rules.pro").exists()) {
+            consumerProguardFiles("consumer-rules.pro")
+        }
     }
     buildTypes {
         release {

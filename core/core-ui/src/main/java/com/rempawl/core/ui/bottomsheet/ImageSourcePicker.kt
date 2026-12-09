@@ -84,9 +84,10 @@ private fun ImageSourcePickerOption.getText() = when (this) {
 
 @Composable
 private fun ImageSourcePickerOption.Content(submitAction: (ImageSourcePickerOption) -> Unit) {
-    Button(modifier = Modifier
-        .fillMaxWidth() // todo landscape
-        .height(48.dp), onClick = { submitAction(this) }) {
+    Button(
+        modifier = Modifier
+            .fillMaxWidth() // todo landscape
+            .height(48.dp), onClick = { submitAction(this) }) {
         Icon(
             modifier = Modifier.size(24.dp),
             painter = this@Content.getIconPainter(),
