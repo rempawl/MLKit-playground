@@ -1,0 +1,2 @@
+json_key_file("") # Optional: Play Store service account JSON path
+package_name("com.rempawl.mlkit_playground")
