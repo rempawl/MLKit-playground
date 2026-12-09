@@ -1,0 +1,1 @@
+pluginManager.apply("mlkit.jacoco")

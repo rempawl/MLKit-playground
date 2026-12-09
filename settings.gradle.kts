@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     includeBuild("plugin-shared")
 
     repositories {
