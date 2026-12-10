@@ -3,7 +3,6 @@ package com.rempawl.core.kotlin.error
 import arrow.core.Either
 import kotlinx.coroutines.flow.Flow
 
-
 interface ErrorManager {
     val errors: Flow<Either<Unit, UIError>>
     suspend fun addError(error: UIError)

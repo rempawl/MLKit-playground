@@ -5,7 +5,7 @@ import com.rempawl.test.utils.BaseTestKoinModule
 import org.junit.jupiter.api.Test
 import org.koin.core.module.Module
 
-class CheckKoinModuleTest() : BaseTestKoinModule() {
+class CheckKoinModuleTest : BaseTestKoinModule() {
     override fun provideModule(): Module = dataImageProcessingModule
 
     @Test

@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-
 class ObjectDetectionUseCaseTest : BaseCoroutineTest() {
 
     private val repository = mockk<MLKitDetectionRepositoryImpl>()
@@ -76,7 +75,6 @@ class ObjectDetectionUseCaseTest : BaseCoroutineTest() {
             assertEquals(1, it.size)
             assertEquals("book - 60%", it.first().labels)
         }
-
     }
 
     @Test
@@ -91,7 +89,6 @@ class ObjectDetectionUseCaseTest : BaseCoroutineTest() {
         }
     }
 
-
     private fun MLKitDetectionRepositoryImpl.mock(
         result: List<DetectedObject>,
         error: Throwable? = null,
@@ -99,24 +96,27 @@ class ObjectDetectionUseCaseTest : BaseCoroutineTest() {
         coEvery { detectObjects(any()) } returns (error?.left() ?: result.right())
     }
 
-
     companion object {
         private val LABEL_BOOK = DetectedObject.Label("book", 0.6f, 1)
         private val LABEL_PEN = DetectedObject.Label("pen", 0.8f, 2)
         val TEST_THROWABLE = Throwable("test")
         val TEST_OBJECT_MANY_LABELS = DetectedObject(
-            Rect(1, 2, 3, 4), 1, mutableListOf(
+            Rect(1, 2, 3, 4),
+            1,
+            mutableListOf(
                 LABEL_BOOK,
-                LABEL_PEN
-            )
+                LABEL_PEN,
+            ),
         )
         val TEST_OBJECT_ONE_LABEL = DetectedObject(
-            Rect(1, 2, 3, 4), 1, mutableListOf(LABEL_BOOK)
+            Rect(1, 2, 3, 4),
+            1,
+            mutableListOf(LABEL_BOOK),
         )
         val TEST_OBJECT_NO_LABELS = DetectedObject(
-            Rect(1, 2, 3, 4), 1, mutableListOf()
+            Rect(1, 2, 3, 4),
+            1,
+            mutableListOf(),
         )
-
     }
-
 }

@@ -30,7 +30,7 @@ class ProcessImageUseCase internal constructor(
                     detectedTextObjects = texts.await(),
                     detectedObjects = objects.await(),
                     imageWidth = inputImage.width,
-                    imageHeight = inputImage.height
+                    imageHeight = inputImage.height,
                 )
             }
         }

@@ -8,8 +8,9 @@ import com.rempawl.image.processing.model.DetectedObject
 import com.rempawl.image.processing.repository.MLKitDetectionRepository
 import kotlin.math.roundToInt
 
-internal class ObjectDetectionUseCase(private val mlKitDetectionRepository: MLKitDetectionRepository) :
-    UseCase<InputImage, EitherResult<List<DetectedObject>>> {
+internal class ObjectDetectionUseCase(
+    private val mlKitDetectionRepository: MLKitDetectionRepository,
+) : UseCase<InputImage, EitherResult<List<DetectedObject>>> {
 
     override suspend fun call(param: InputImage): EitherResult<List<DetectedObject>> =
         mlKitDetectionRepository.detectObjects(param)
@@ -19,7 +20,7 @@ internal class ObjectDetectionUseCase(private val mlKitDetectionRepository: MLKi
                         rect = it.boundingBox.toRectF(),
                         labels = it.labels.joinToString(", ") { label ->
                             "${label.text} - ${(label.confidence * 100).roundToInt()}%"
-                        }
+                        },
                     )
                 }
             }

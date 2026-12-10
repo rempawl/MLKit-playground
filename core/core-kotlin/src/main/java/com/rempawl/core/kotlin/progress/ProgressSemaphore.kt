@@ -12,10 +12,10 @@ interface ProgressSemaphore {
     fun removeProgress()
 }
 
-fun <T> Flow<T>.watchProgress(counter: ProgressSemaphore): Flow<T> {
-    return onStart { counter.addProgress() }
-        .removeProgressOnAny(counter)
+fun <T> Flow<T>.watchProgress(counter: ProgressSemaphore): Flow<T> = onStart {
+    counter.addProgress()
 }
+    .removeProgressOnAny(counter)
 
 private fun <T> Flow<T>.removeProgressOnAny(counter: ProgressSemaphore): Flow<T> {
     val decreased = AtomicBoolean(false)

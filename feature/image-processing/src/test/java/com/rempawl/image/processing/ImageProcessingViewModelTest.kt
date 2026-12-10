@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package com.rempawl.image.processing
 
 import android.graphics.RectF
@@ -49,7 +51,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/* ktlint-disable max-line-length */
 @ExperimentalCoroutinesApi
 class ImageProcessingViewModelTest : BaseCoroutineTest() {
 
@@ -76,10 +77,9 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
             saveable = saveable,
             errorMessageProvider = errorMessageProvider,
             errorManager = errorManager,
-            progressSemaphore = ProgressSemaphoreImpl()
+            progressSemaphore = ProgressSemaphoreImpl(),
         )
     }
-
 
     @Test
     fun `when initialized then empty state set`() = runTest {
@@ -101,7 +101,7 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
             awaitItem().run {
                 assertEquals(
                     listOf(CAMERA, GALLERY),
-                    sourcePickerOptions
+                    sourcePickerOptions,
                 )
                 assertTrue(isSourcePickerVisible)
             }
@@ -134,8 +134,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
 
                 submitAction(
                     ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        GALLERY
-                    )
+                        GALLERY,
+                    ),
                 )
 
                 awaitItem().run {
@@ -154,8 +154,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
 
                 submitAction(
                     ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        CAMERA
-                    )
+                        CAMERA,
+                    ),
                 )
 
                 awaitItem().run {
@@ -167,24 +167,23 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
         }
 
     @Test
-    fun `when camera option selected and photo uri retrieved,then camera uri is set `() =
-        runTest {
-            createSUT().testState {
-                coVerifyNever { getCameraUriUseCase.call(Unit) }
-                submitAction(
-                    ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        CAMERA
-                    )
-                )
+    fun `when camera option selected and photo uri retrieved,then camera uri is set `() = runTest {
+        createSUT().testState {
+            coVerifyNever { getCameraUriUseCase.call(Unit) }
+            submitAction(
+                ImageProcessingAction.ImageSourcePickerOptionSelected(
+                    CAMERA,
+                ),
+            )
 
-                coVerifyOnce { getCameraUriUseCase.call(Unit) }
-                expectMostRecentItem().run {
-                    assertFalse(isSourcePickerVisible)
-                    assertEquals(emptyList(), sourcePickerOptions)
-                    assertEquals(CAMERA_URI_STRING, cameraUri)
-                }
+            coVerifyOnce { getCameraUriUseCase.call(Unit) }
+            expectMostRecentItem().run {
+                assertFalse(isSourcePickerVisible)
+                assertEquals(emptyList(), sourcePickerOptions)
+                assertEquals(CAMERA_URI_STRING, cameraUri)
             }
         }
+    }
 
     @Test
     fun `when gallery option selected on image source picker,then OpenGallery effect is set with Image Only option `() =
@@ -194,14 +193,14 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
 
                 submitAction(
                     ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        GALLERY
-                    )
+                        GALLERY,
+                    ),
                 )
 
                 awaitItem().run {
                     assertEquals(
                         ImageProcessingEffect.OpenGallery(GalleryPickerOption.IMAGE_ONLY),
-                        this
+                        this,
                     )
                 }
             }
@@ -215,8 +214,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
 
                 submitAction(
                     ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        CAMERA
-                    )
+                        CAMERA,
+                    ),
                 )
 
                 awaitItem().run {
@@ -234,8 +233,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                 coVerifyNever { getCameraUriUseCase.call(Unit) }
                 submitAction(
                     ImageProcessingAction.ImageSourcePickerOptionSelected(
-                        CAMERA
-                    )
+                        CAMERA,
+                    ),
                 )
 
                 coVerifyOnce { getCameraUriUseCase.call(Unit) }
@@ -325,30 +324,29 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                         ImageState(
                             height = TEST_HEIGHT,
                             width = TEST_WIDTH,
-                            uri = SAVED_CAMERA_URI_STRING
+                            uri = SAVED_CAMERA_URI_STRING,
                         ),
-                        imageState
+                        imageState,
                     )
                 }
             }
         }
 
     @Test
-    fun `when processing camera photo, then progress is shown and hidden`() =
-        runTest {
-            createSUT(processImageDelay = TEST_DELAY).testState {
-                submitAction(
-                    ImageProcessingAction.ImageSourcePickerOptionSelected(CAMERA)
-                )
-                expectMostRecentItem().run { assertFalse(isProgressVisible) }
+    fun `when processing camera photo, then progress is shown and hidden`() = runTest {
+        createSUT(processImageDelay = TEST_DELAY).testState {
+            submitAction(
+                ImageProcessingAction.ImageSourcePickerOptionSelected(CAMERA),
+            )
+            expectMostRecentItem().run { assertFalse(isProgressVisible) }
 
-                submitAction(ImageProcessingAction.PictureTaken(isImageSaved = true))
+            submitAction(ImageProcessingAction.PictureTaken(isImageSaved = true))
 
-                awaitItem().run { assertTrue(isProgressVisible) }
-                advanceUntilIdle()
-                expectMostRecentItem().run { assertFalse(isProgressVisible) }
-            }
+            awaitItem().run { assertTrue(isProgressVisible) }
+            advanceUntilIdle()
+            expectMostRecentItem().run { assertFalse(isProgressVisible) }
         }
+    }
 
     @Test
     fun `when camera photo processed, then imageState detected objects and texts are set `() =
@@ -361,7 +359,7 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                 }
 
                 submitAction(
-                    ImageProcessingAction.ImageSourcePickerOptionSelected(CAMERA)
+                    ImageProcessingAction.ImageSourcePickerOptionSelected(CAMERA),
                 )
                 expectMostRecentItem().run { assertEquals(CAMERA_URI_STRING, cameraUri) }
                 submitAction(ImageProcessingAction.PictureTaken(true))
@@ -372,26 +370,30 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                         ImageState(
                             uri = CAMERA_URI_STRING,
                             height = TEST_HEIGHT,
-                            width = TEST_WIDTH
+                            width = TEST_WIDTH,
                         ),
-                        imageState
+                        imageState,
                     )
                     assertEquals(
                         listOf(
                             DetectedObject(
-                                TEST_RECT, "label 0"
+                                TEST_RECT,
+                                "label 0",
                             ),
                             DetectedObject(
-                                TEST_RECT, "label 1"
+                                TEST_RECT,
+                                "label 1",
                             ),
                             DetectedObject(
-                                TEST_RECT, "label 2"
+                                TEST_RECT,
+                                "label 2",
                             ),
                         ),
-                        detectedObjects
+                        detectedObjects,
                     )
                     assertEquals(
-                        listOf(DetectedTextObject(TEST_RECT)), detectedTextObjects
+                        listOf(DetectedTextObject(TEST_RECT)),
+                        detectedTextObjects,
                     )
                 }
                 awaitItem().run {
@@ -422,7 +424,7 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
             submitAction(
                 ImageProcessingAction.GalleryImagePicked(
                     "uri",
-                )
+                ),
             )
 
             assertEquals(INITIAL_STATE.copy(isProgressVisible = true), awaitItem())
@@ -431,56 +433,58 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
     }
 
     @Test
-    fun `when image is processed, then detected objects and texts are set`() =
-        runTest {
-            createSUT(processImageDelay = TEST_DELAY).testState {
-                assertEquals(INITIAL_STATE, awaitItem())
+    fun `when image is processed, then detected objects and texts are set`() = runTest {
+        createSUT(processImageDelay = TEST_DELAY).testState {
+            assertEquals(INITIAL_STATE, awaitItem())
 
-                submitAction(
-                    ImageProcessingAction.GalleryImagePicked(
-                        "uri",
-                    )
-                )
+            submitAction(
+                ImageProcessingAction.GalleryImagePicked(
+                    "uri",
+                ),
+            )
 
-                assertEquals(INITIAL_STATE.copy(isProgressVisible = true), awaitItem())
-                advanceUntilIdle()
-                assertEquals(
-                    ImageProcessingState(
-                        isProgressVisible = false,
-                        imageState = ImageState(
-                            uri = "uri",
-                            height = TEST_HEIGHT,
-                            width = TEST_WIDTH
-                        ),
-                        detectedObjects = listOf(
-                            DetectedObject(
-                                TEST_RECT, "label 0"
-                            ),
-                            DetectedObject(
-                                TEST_RECT, "label 1"
-                            ),
-                            DetectedObject(
-                                TEST_RECT, "label 2"
-                            ),
-                        ),
-                        detectedTextObjects = listOf(DetectedTextObject(TEST_RECT))
+            assertEquals(INITIAL_STATE.copy(isProgressVisible = true), awaitItem())
+            advanceUntilIdle()
+            assertEquals(
+                ImageProcessingState(
+                    isProgressVisible = false,
+                    imageState = ImageState(
+                        uri = "uri",
+                        height = TEST_HEIGHT,
+                        width = TEST_WIDTH,
                     ),
-                    expectMostRecentItem()
-                )
-            }
+                    detectedObjects = listOf(
+                        DetectedObject(
+                            TEST_RECT,
+                            "label 0",
+                        ),
+                        DetectedObject(
+                            TEST_RECT,
+                            "label 1",
+                        ),
+                        DetectedObject(
+                            TEST_RECT,
+                            "label 2",
+                        ),
+                    ),
+                    detectedTextObjects = listOf(DetectedTextObject(TEST_RECT)),
+                ),
+                expectMostRecentItem(),
+            )
         }
+    }
 
     @Test
     fun `when error occurs then progress is hidden and error is shown and hidden after duration`() =
         runTest {
             createSUT(
                 textDetectionError = FAKE_THROWABLE,
-                processImageDelay = TEST_DELAY
+                processImageDelay = TEST_DELAY,
             ).testState {
                 assertEquals(INITIAL_STATE, awaitItem())
 
                 submitAction(
-                    ImageProcessingAction.GalleryImagePicked("uri")
+                    ImageProcessingAction.GalleryImagePicked("uri"),
                 )
                 assertTrue(awaitItem().isProgressVisible)
                 assertNotNull(awaitItem().error)
@@ -504,8 +508,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                     Saveable.SaveStateParam(
                         state = expectMostRecentItem(),
                         keyProvider = KEY_SAVED_STATE_PROVIDER,
-                        keyState = KEY_STATE
-                    )
+                        keyState = KEY_STATE,
+                    ),
                 )
             }
         }
@@ -533,24 +537,18 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
                 detectedTextObjects = listOf(DetectedTextObject(TEST_RECT)),
                 detectedObjects = FAKE_DETECTED_OBJECTS,
                 imageWidth = TEST_WIDTH,
-                imageHeight = TEST_HEIGHT
+                imageHeight = TEST_HEIGHT,
             ).right()
         }
     }
 
-    private fun GetCameraPhotoUriUseCase.mock(
-        cameraUriError: Throwable? = null,
-    ) {
+    private fun GetCameraPhotoUriUseCase.mock(cameraUriError: Throwable? = null) {
         coEvery { call(Unit) } returns (cameraUriError?.left() ?: CAMERA_URI_STRING.right())
     }
 
-    private fun Saveable.mock(
-        state: ImageProcessingState? = null,
-    ) {
+    private fun Saveable.mock(state: ImageProcessingState? = null) {
         coEvery { getState<ImageProcessingState>(any()) } returns state
     }
-
-    /* ktlint-enable max-line-length */
     companion object {
         const val TEST_DELAY = 2L
         val FAKE_THROWABLE = Throwable("test")
@@ -559,7 +557,8 @@ class ImageProcessingViewModelTest : BaseCoroutineTest() {
         val TEST_RECT = mockk<RectF>()
         val FAKE_DETECTED_OBJECTS = (0..2).map {
             DetectedObject(
-                TEST_RECT, "label $it"
+                TEST_RECT,
+                "label $it",
             )
         }
 

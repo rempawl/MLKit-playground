@@ -53,6 +53,7 @@ android {
     }
 
     ktlint {
+        version.set("1.8.0")
         android = true
     }
 }

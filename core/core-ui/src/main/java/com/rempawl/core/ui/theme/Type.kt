@@ -15,6 +15,6 @@ val Typography = Typography(
     ),
     headlineSmall = TextStyle(
         fontSize = 20.sp,
-        fontWeight = FontWeight.Normal
+        fontWeight = FontWeight.Normal,
     ),
 )

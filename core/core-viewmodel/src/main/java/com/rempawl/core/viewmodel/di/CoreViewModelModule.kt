@@ -9,7 +9,7 @@ val coreViewModelModule = module {
         SaveableImpl(
             savedStateHandle = get(),
             parcelableUtils = get(),
-            dispatchersProvider = get()
+            dispatchersProvider = get(),
         )
     }
 }

@@ -31,5 +31,5 @@ fun RectF.toComposeRect(): Rect = Rect(
     this.left,
     this.top,
     this.right,
-    this.bottom
+    this.bottom,
 )
