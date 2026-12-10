@@ -5,7 +5,4 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class DetectedObject(
-    val rect: RectF,
-    val labels: String,
-) : Parcelable
+data class DetectedObject(val rect: RectF, val labels: String) : Parcelable

@@ -1,9 +1,8 @@
 package com.rempawl.core.kotlin.error
 
 open class DefaultError(val throwable: Throwable? = null) : AppError {
-    override fun toString(): String {
-        return "${this.javaClass.simpleName} (throwable=$throwable). Message ${throwable?.message}"
-    }
+    override fun toString(): String =
+        "${this.javaClass.simpleName} (throwable=$throwable). Message ${throwable?.message}"
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

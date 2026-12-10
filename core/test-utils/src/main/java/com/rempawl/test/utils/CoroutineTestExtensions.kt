@@ -24,7 +24,9 @@ interface CoroutineTest {
  * JUnit 5 Extension for automatically creating a [StandardTestDispatcher],
  * then a [TestScope] with the same CoroutineContext.
  */
-class TestCoroutineExtension : TestInstancePostProcessor, AfterAllCallback {
+class TestCoroutineExtension :
+    TestInstancePostProcessor,
+    AfterAllCallback {
 
     override fun postProcessTestInstance(testInstance: Any?, context: ExtensionContext?) {
         (testInstance as? CoroutineTest)?.let { coroutineTest ->

@@ -8,6 +8,12 @@ plugins {
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
+androidComponents {
+    beforeVariants(selector().all()) { variantBuilder ->
+        variantBuilder.enableUnitTest = true
+    }
+}
+
 android {
     compileSdk = libs.versions.compileSDK.get().toInteger()
 
@@ -16,11 +22,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
     defaultConfig {
         minSdk = libs.versions.minSDK.get().toInteger()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
+        if (file("consumer-rules.pro").exists()) {
+            consumerProguardFiles("consumer-rules.pro")
+        }
     }
     buildTypes {
         release {
@@ -29,6 +41,7 @@ android {
         }
     }
     ktlint {
+        version = "1.8.0"
         android = true
     }
 }

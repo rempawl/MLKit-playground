@@ -76,19 +76,16 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.compose.navigation.koinNavViewModel
 
-
 @Destination<RootGraph>(start = true)
 @Composable
-fun ImageProcessingScreen(
-    viewModel: ImageProcessingViewModel = koinNavViewModel(),
-) {
+fun ImageProcessingScreen(viewModel: ImageProcessingViewModel = koinNavViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         viewModel.submitAction(ImageProcessingAction.LifecycleStopped)
     }
     EffectsObserver(
         effectsProvider = { viewModel.effects },
-        submitAction = { viewModel.submitAction(it) }
+        submitAction = { viewModel.submitAction(it) },
     )
     ImagesProcessingScreen(
         state = state,
@@ -117,13 +114,14 @@ private fun ImagesProcessingScreen(
             .fillMaxSize(),
     ) { paddingValues ->
         ImageProcessingScreenContent(
-            state, modifier = Modifier.padding(paddingValues)
+            state,
+            modifier = Modifier.padding(paddingValues),
         )
         if (state.isSourcePickerVisible) {
             ImageSourcePickerBottomSheet(
                 pickerOptions = state.sourcePickerOptions,
                 onPickerOptionSelected = { submitAction(ImageSourcePickerOptionSelected(it)) },
-                onDismiss = { submitAction(ImageProcessingAction.HideImageSourcePicker) }
+                onDismiss = { submitAction(ImageProcessingAction.HideImageSourcePicker) },
             )
         }
     }
@@ -146,31 +144,29 @@ private fun FabContent(pickMedia: () -> Unit) {
         content = {
             Icon(
                 painter = painterResource(R.drawable.ic_add_photo),
-                contentDescription = null
+                contentDescription = null,
             )
-        })
+        },
+    )
 }
 
 @Composable
-private fun ImageProcessingScreenContent(
-    state: ImageProcessingState,
-    modifier: Modifier,
-) {
+private fun ImageProcessingScreenContent(state: ImageProcessingState, modifier: Modifier) {
     Box(
         modifier = modifier
             .padding(horizontal = dimensionResource(R.dimen.margin_default))
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         with(state) {
             if (isProgressVisible) {
                 CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             } else {
                 AnimatedVisibility(
                     imageState.uri.isNotEmpty(),
                     enter = slideInVertically() + fadeIn(), // todo take from compositionLocal
-                    exit = slideOutVertically()
+                    exit = slideOutVertically(),
                 ) {
                     ImagesContent(
                         imageState = imageState,
@@ -199,7 +195,8 @@ private fun ImagesContent(
         ImageRequest.Builder(context).data(imageState.uri).build()
     }
     LazyColumn(
-        modifier = modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item {
             TitleText(title = stringResource(R.string.title_objects_section))
@@ -211,16 +208,18 @@ private fun ImagesContent(
                     drawOutline(
                         outline = Outline.Rectangle(scaledRect),
                         color = rectColor,
-                        style = rectStroke
+                        style = rectStroke,
                     )
                     drawText(
                         textMeasurer = textMeasurer,
                         text = detectedObject.labels,
                         topLeft = scaledRect.topLeft,
                         style = TextStyle(
-                            fontSize = 10.sp, color = textColor, background = rectColor
+                            fontSize = 10.sp,
+                            color = textColor,
+                            background = rectColor,
                         ),
-                        size = scaledRect.size
+                        size = scaledRect.size,
                     )
                 }
             }
@@ -235,7 +234,7 @@ private fun ImagesContent(
                     drawOutline(
                         outline = Outline.Rectangle(scaledRect),
                         color = rectColor,
-                        style = rectStroke
+                        style = rectStroke,
                     )
                 }
             }
@@ -260,11 +259,11 @@ private fun ProcessedImage(
                     drawBlock(
                         createScaleMatrix(
                             width = imageState.width.toFloat(),
-                            height = imageState.height.toFloat()
-                        )
+                            height = imageState.height.toFloat(),
+                        ),
                     )
                 }
-            }
+            },
     )
 }
 
@@ -274,7 +273,7 @@ private fun TitleText(title: String) {
         text = title,
         modifier = Modifier.padding(12.dp),
         style = MaterialTheme.typography.headlineSmall,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -285,7 +284,7 @@ private fun EffectsObserver(
 ) {
     val pickMedia = rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
         submitAction(
-            ImageProcessingAction.GalleryImagePicked(imageUri = uri?.toString().orEmpty())
+            ImageProcessingAction.GalleryImagePicked(imageUri = uri?.toString().orEmpty()),
         )
     }
     val cameraLauncher = rememberLauncherForActivityResult(TakePicture()) {
@@ -297,7 +296,7 @@ private fun EffectsObserver(
                 is ImageProcessingEffect.TakePicture -> cameraLauncher.launch(it.uri.toUri())
 
                 is ImageProcessingEffect.OpenGallery -> pickMedia.launch(
-                    it.pickerOption.toPickVisualMediaRequest()
+                    it.pickerOption.toPickVisualMediaRequest(),
                 )
             }
         }
@@ -307,7 +306,7 @@ private fun EffectsObserver(
 @Preview(showBackground = true)
 @Composable
 fun ImageProcessingScreenPreview(
-    @PreviewParameter(ImageProcessingPreviewProvider::class) state: ImageProcessingState
+    @PreviewParameter(ImageProcessingPreviewProvider::class) state: ImageProcessingState,
 ) {
     MlKitplaygroundTheme {
         ImagesProcessingScreen(state) {}

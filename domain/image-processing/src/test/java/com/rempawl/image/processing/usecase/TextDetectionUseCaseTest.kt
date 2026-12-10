@@ -21,9 +21,7 @@ class TextDetectionUseCaseTest : BaseCoroutineTest() {
 
     private val repository = mockk<MLKitDetectionRepositoryImpl>()
 
-    private fun createSUT(): TextDetectionUseCase {
-        return TextDetectionUseCase(repository)
-    }
+    private fun createSUT(): TextDetectionUseCase = TextDetectionUseCase(repository)
 
     @Test
     fun `when use case called, then repository method called once`() = runTest {
@@ -42,7 +40,6 @@ class TextDetectionUseCaseTest : BaseCoroutineTest() {
     fun `when no texts detected, then return empty list`() = runTest {
         repository.mock(emptyList())
         createSUT().run {
-
             val res = this.call(mockk())
 
             assertTrue(res.isRight())
@@ -56,8 +53,8 @@ class TextDetectionUseCaseTest : BaseCoroutineTest() {
     fun `when one text detected, then return list with one item`() = runTest {
         repository.mock(
             listOf(
-                TextBlockWrapper(TEST_RECT)
-            )
+                TextBlockWrapper(TEST_RECT),
+            ),
         )
         val sut = createSUT()
 
@@ -74,8 +71,8 @@ class TextDetectionUseCaseTest : BaseCoroutineTest() {
     fun `when repository returns empty block, then empty list returned`() = runTest {
         repository.mock(
             listOf(
-                TextBlockWrapper(null)
-            )
+                TextBlockWrapper(null),
+            ),
         )
         val sut = createSUT()
 

@@ -5,10 +5,9 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 @Serializable
-data class UIError(
-    val message: String,
-    val duration: Duration,
-) : AppError, java.io.Serializable
+data class UIError(val message: String, val duration: Duration) :
+    AppError,
+    java.io.Serializable
 
 fun Throwable.toUIError(
     errorMessageProvider: ErrorMessageProvider,
@@ -20,7 +19,7 @@ fun AppError.toUiError(
     duration: Duration = DURATION_ERROR_LONG,
 ) = UIError(
     message = errorMessageProvider.getErrorMessageFor(error = this),
-    duration = duration
+    duration = duration,
 )
 
 val DURATION_ERROR_LONG = 5.seconds

@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.drawscope.ContentDrawScope
  * @param width The width of the content to be scaled.
  * @return A Matrix object representing the calculated scale transformation.
  */
-fun ContentDrawScope.createScaleMatrix(height : Float, width : Float): Matrix {
+fun ContentDrawScope.createScaleMatrix(height: Float, width: Float): Matrix {
     val widthRatio = size.width / width
     val heightRatio = size.height / height
     return Matrix().apply {
@@ -31,5 +31,5 @@ fun RectF.toComposeRect(): Rect = Rect(
     this.left,
     this.top,
     this.right,
-    this.bottom
+    this.bottom,
 )

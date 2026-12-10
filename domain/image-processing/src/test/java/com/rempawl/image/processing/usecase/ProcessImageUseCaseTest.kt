@@ -39,7 +39,7 @@ class ProcessImageUseCaseTest : BaseCoroutineTest() {
         return ProcessImageUseCase(
             textDetectionUseCase = textDetectionUseCase,
             objectDetectionUseCase = objectDetectionUseCase,
-            getInputImageUseCase = getInputImageUseCase
+            getInputImageUseCase = getInputImageUseCase,
         )
     }
 
@@ -103,23 +103,22 @@ class ProcessImageUseCaseTest : BaseCoroutineTest() {
     }
 
     @Test
-    fun `when use case is called, then correct input image, text and object detection use cases are called`() =
-        runTest {
-            val useCase = createSUT()
-            coVerifyNever {
-                getInputImageUseCase.call(any())
-                objectDetectionUseCase.call(any())
-                textDetectionUseCase.call(any())
-            }
-
-            useCase.call("uri")
-
-            coVerifySequence {
-                getInputImageUseCase.call(any())
-                textDetectionUseCase.call(any())
-                objectDetectionUseCase.call(any())
-            }
+    fun `when use case is called, then correct sub-use cases are called`() = runTest {
+        val useCase = createSUT()
+        coVerifyNever {
+            getInputImageUseCase.call(any())
+            objectDetectionUseCase.call(any())
+            textDetectionUseCase.call(any())
         }
+
+        useCase.call("uri")
+
+        coVerifySequence {
+            getInputImageUseCase.call(any())
+            textDetectionUseCase.call(any())
+            objectDetectionUseCase.call(any())
+        }
+    }
 
     private fun ObjectDetectionUseCase.mock(error: Throwable? = null) {
         coEvery { call(any()) } answers { error?.left() ?: FAKE_DETECTED_OBJECTS.right() }
@@ -140,7 +139,8 @@ class ProcessImageUseCaseTest : BaseCoroutineTest() {
         val TEST_RECT = mockk<RectF>()
         val FAKE_DETECTED_OBJECTS = (0..2).map {
             DetectedObject(
-                TEST_RECT, "label $it"
+                TEST_RECT,
+                "label $it",
             )
         }
         const val TEST_HEIGHT = 3840

@@ -33,11 +33,11 @@ class ImageProcessingViewModel(
     private val saveable: Saveable,
     private val errorMessageProvider: ImageProcessingErrorMessageProvider,
     progressSemaphore: ProgressSemaphore,
-    errorManager: ErrorManager
+    errorManager: ErrorManager,
 ) : BaseMVIViewModel<ImageProcessingState, ImageProcessingAction, ImageProcessingEffect>(
     errorManager = errorManager,
     progressSemaphore = progressSemaphore,
-    initialState = ImageProcessingState()
+    initialState = ImageProcessingState(),
 ) {
     override fun onProgressChange(hasProgress: Boolean) {
         setState { copy(isProgressVisible = hasProgress) }
@@ -49,7 +49,7 @@ class ImageProcessingViewModel(
 
     override fun handleError(
         appError: Either<Unit, UIError>,
-        state: ImageProcessingState
+        state: ImageProcessingState,
     ): ImageProcessingState = state.copy(error = appError.getOrNull())
 
     override fun handleActions(action: ImageProcessingAction) {
@@ -59,8 +59,9 @@ class ImageProcessingViewModel(
             ImageProcessingAction.SelectImageFabClicked -> setState {
                 copy(
                     sourcePickerOptions = listOf(
-                        ImageSourcePickerOption.CAMERA, ImageSourcePickerOption.GALLERY
-                    )
+                        ImageSourcePickerOption.CAMERA,
+                        ImageSourcePickerOption.GALLERY,
+                    ),
                 )
             }
 
@@ -82,8 +83,8 @@ class ImageProcessingViewModel(
                         Saveable.SaveStateParam(
                             state = state.value,
                             keyProvider = KEY_SAVED_STATE_PROVIDER,
-                            keyState = KEY_STATE
-                        )
+                            keyState = KEY_STATE,
+                        ),
                     )
                 }
             }
@@ -93,8 +94,8 @@ class ImageProcessingViewModel(
     private suspend fun retrieveSavedState(): ImageProcessingState? = saveable.getState(
         Saveable.GetSavedStateParam(
             keyProvider = KEY_SAVED_STATE_PROVIDER,
-            keyState = KEY_STATE
-        )
+            keyState = KEY_STATE,
+        ),
     )
 
     private fun hideImageSourcePicker() {
@@ -124,7 +125,7 @@ class ImageProcessingViewModel(
                 processImage(imageUri = cameraUri)
             } else {
                 addError(
-                    ImageNotSavedError.toUiError(errorMessageProvider)
+                    ImageNotSavedError.toUiError(errorMessageProvider),
                 )
             }
         }
@@ -152,8 +153,8 @@ class ImageProcessingViewModel(
                         imageState = ImageState(
                             height = imgHeight,
                             width = imgWidth,
-                            uri = imageUri
-                        )
+                            uri = imageUri,
+                        ),
                     )
                 }
             }.onError {

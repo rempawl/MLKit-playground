@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 class ErrorManagerImpl : ErrorManager {
     private val pendingErrors = Channel<UIError>(
         ErrorManager.SIZE_ERROR_QUEUE,
-        BufferOverflow.DROP_OLDEST
+        BufferOverflow.DROP_OLDEST,
     )
     private val removeErrorSignal = Channel<Unit>(Channel.RENDEZVOUS)
 
@@ -46,7 +46,7 @@ class ErrorManagerImpl : ErrorManager {
             // Wait for either a durationMs timeout, or a remove signal (whichever comes first)
             merge(
                 delayFlow(error.duration, Unit),
-                removeErrorSignal.receiveAsFlow()
+                removeErrorSignal.receiveAsFlow(),
             ).firstOrNull()
 
             // Remove the error

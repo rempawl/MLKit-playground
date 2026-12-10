@@ -4,13 +4,16 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import com.rempawl.image.processing.viewmodel.ImageProcessingState
 import com.rempawl.image.processing.viewmodel.ImageState
 
-class ImageProcessingPreviewProvider : CollectionPreviewParameterProvider<ImageProcessingState>(
-    listOf(
-        ImageProcessingState(),
-        ImageProcessingState(
-            imageState = ImageState(
-                1024, 1024, "uri"
-            )
+class ImageProcessingPreviewProvider :
+    CollectionPreviewParameterProvider<ImageProcessingState>(
+        listOf(
+            ImageProcessingState(),
+            ImageProcessingState(
+                imageState = ImageState(
+                    1024,
+                    1024,
+                    "uri",
+                ),
+            ),
         ),
     )
-)

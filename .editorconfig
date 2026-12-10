@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+# Tell Ktlint to follow the Android Kotlin Style Guide instead of default Kotlin conventions
+ktlint_code_style = android_studio
+
+# Match Android Studio's line length and indentation
+max_line_length = 100
+continuation_indent_size = 4
+
+# Stop Android Studio from auto-collapsing imports into wildcards (*)
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+ij_kotlin_packages_to_use_import_on_demand = unset
+ij_kotlin_imports_layout = *,java.**,javax.**,kotlin.**,^
+
+# Align trailing commas between Android Studio and Ktlint
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# Allow PascalCase function names for Jetpack Compose @Composable functions
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+# Allow package names with underscores (e.g. mlkit_playground)
+ktlint_standard_package-name = disabled

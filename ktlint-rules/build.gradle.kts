@@ -3,12 +3,12 @@ plugins {
 }
 
 dependencies {
-    compileOnly("com.pinterest.ktlint:ktlint-rule-engine-core:1.3.1")
-    compileOnly("com.pinterest.ktlint:ktlint-cli-ruleset-core:1.3.1")
+    compileOnly("com.pinterest.ktlint:ktlint-rule-engine-core:1.8.0")
+    compileOnly("com.pinterest.ktlint:ktlint-cli-ruleset-core:1.8.0")
 
-    testImplementation("com.pinterest.ktlint:ktlint-rule-engine-core:1.3.1")
-    testImplementation("com.pinterest.ktlint:ktlint-cli-ruleset-core:1.3.1")
-    testImplementation("com.pinterest.ktlint:ktlint-test:1.3.1")
+    testImplementation("com.pinterest.ktlint:ktlint-rule-engine-core:1.8.0")
+    testImplementation("com.pinterest.ktlint:ktlint-cli-ruleset-core:1.8.0")
+    testImplementation("com.pinterest.ktlint:ktlint-test:1.8.0")
     testImplementation("org.slf4j:slf4j-nop:2.0.13")
     testImplementation("junit:junit:4.13.2")
 }

@@ -39,15 +39,16 @@ import com.rempawl.mlkit_playground.ui.theme.MlKitplaygroundTheme
 fun ImageSourcePickerBottomSheet(
     pickerOptions: List<ImageSourcePickerOption>,
     onPickerOptionSelected: (ImageSourcePickerOption) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(
         modifier = Modifier.fillMaxWidth(),
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = MaterialTheme.colorScheme.background,
     ) {
         ImageSourcePicker(
-            pickerOptions = pickerOptions, submitAction = onPickerOptionSelected
+            pickerOptions = pickerOptions,
+            submitAction = onPickerOptionSelected,
         )
     }
 }
@@ -61,12 +62,12 @@ private fun ImageSourcePicker(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             stringResource(R.string.image_source_picker_title),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         HeightSpacer()
         pickerOptions.forEach { imagePickerOption ->
@@ -84,13 +85,16 @@ private fun ImageSourcePickerOption.getText() = when (this) {
 
 @Composable
 private fun ImageSourcePickerOption.Content(submitAction: (ImageSourcePickerOption) -> Unit) {
-    Button(modifier = Modifier
-        .fillMaxWidth() // todo landscape
-        .height(48.dp), onClick = { submitAction(this) }) {
+    Button(
+        modifier = Modifier
+            .fillMaxWidth() // todo landscape
+            .height(48.dp),
+        onClick = { submitAction(this) },
+    ) {
         Icon(
             modifier = Modifier.size(24.dp),
             painter = this@Content.getIconPainter(),
-            contentDescription = null
+            contentDescription = null,
         )
         Spacer(Modifier.width(12.dp))
         Text(text = getText())
@@ -109,7 +113,8 @@ fun ImageSourcePickerPreview() {
     MlKitplaygroundTheme {
         ImageSourcePicker(
             listOf(
-                ImageSourcePickerOption.GALLERY, ImageSourcePickerOption.CAMERA
+                ImageSourcePickerOption.GALLERY,
+                ImageSourcePickerOption.CAMERA,
             ),
             {},
         )

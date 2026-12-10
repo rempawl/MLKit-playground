@@ -78,9 +78,7 @@ abstract class BaseMVIViewModel<STATE, ACTION : Action, EFFECT : Effect>(
 
     protected fun <T> Flow<T>.watchProgress(): Flow<T> = watchProgress(progressSemaphore)
 
-    protected fun launchWithProgress(
-        block: suspend () -> Unit,
-    ) {
+    protected fun launchWithProgress(block: suspend () -> Unit) {
         viewModelScope.launch {
             progressSemaphore.addProgress()
             try {
